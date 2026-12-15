@@ -1,4 +1,841 @@
-<h1>My name is Gangadhar</h1>
-<p>I am an Engineering Student.</p>
-<p>Welcome to my first website!</p>
-<p>My reg n.o is 24BCE8207</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thotakura Gangadhar | B.Tech CSE @ VIT-AP</title>
+  <style>
+    :root {
+      --bg: #05070f;
+      --card: rgba(15, 22, 42, 0.72);
+      --border: rgba(56, 189, 248, 0.28);
+      --accent: #38bdf8;
+      --accent2: #a855f7;
+      --accent3: #22d3ee;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #0f172a, #05070f 65%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      gap: 24px;
+      padding: 12px 28px;
+      background: rgba(10, 15, 30, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      text-shadow: 0 0 12px var(--accent);
+    }
+
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 90px 24px 36px;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--accent);
+      color: var(--accent3);
+      margin-bottom: 16px;
+      animation: pulseGlow 2.5s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(56, 189, 248, 0.2); }
+      50% { box-shadow: 0 0 24px rgba(56, 189, 248, 0.65); }
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #fff 20%, var(--accent) 60%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(168, 85, 247, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.55);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(56, 189, 248, 0.16);
+      transform: translateY(-3px);
+    }
+
+    /* 3D Tilt Student ID Card */
+    .tilt-wrapper {
+      perspective: 1000px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .id-card {
+      width: 100%;
+      max-width: 390px;
+      padding: 28px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(20, 30, 58, 0.88), rgba(10, 14, 28, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(56, 189, 248, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      position: relative;
+    }
+
+    .id-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      transform: translateZ(30px);
+    }
+
+    .avatar-3d {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      font-weight: 900;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.45);
+    }
+
+    .id-row {
+      margin: 12px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transform: translateZ(20px);
+    }
+
+    .id-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .id-val {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .sec-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .sec-desc {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* Interactive 3D Campus Stage */
+    .campus-3d-stage {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(8, 12, 24, 0.85);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    #campus-canvas {
+      width: 100%;
+      height: 320px;
+      display: block;
+      cursor: grab;
+    }
+
+    #campus-canvas:active {
+      cursor: grabbing;
+    }
+
+    .campus-info {
+      padding: 28px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      color: #e9d5ff;
+    }
+
+    /* Cards & Tabs */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s, box-shadow 0.35s, opacity 0.5s ease;
+      opacity: 0;
+      transform: translateY(25px);
+    }
+
+    .glass-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(56, 189, 248, 0.22);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .glass-card h3 {
+      font-size: 1.22rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .glass-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    /* Node.js / Express Terminal Simulator */
+    .terminal {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin-top: 16px;
+    }
+
+    .term-bar {
+      background: #111827;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .term-body {
+      padding: 18px;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .term-line {
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .campus-3d-stage {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        gap: 14px;
+        padding: 10px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#vitap-3d">VIT-AP 3D</a>
+    <a href="#campus-life">Campus Life</a>
+    <a href="#fullstack">Full-Stack</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div>
+      <span class="badge">B.TECH CSE • 3RD YEAR @ VIT-AP</span>
+      <h1>Thotakura Gangadhar</h1>
+      <p class="subtitle">
+        20-year-old Computer Science engineer crafting modern full-stack web experiences at
+        <strong>VIT-AP University, Amaravati</strong>. Powered by HTML5, CSS3, JavaScript,
+        reactive UI state management, Node.js APIs, and interactive 3D graphics.
+      </p>
+      <div class="cta-group">
+        <a href="#vitap-3d" class="btn btn-primary">Explore VIT-AP in 3D</a>
+        <button id="hero-ping-btn" class="btn btn-ghost">Test Node.js API</button>
+      </div>
+    </div>
+
+    <div class="tilt-wrapper">
+      <div class="id-card" id="student-card">
+        <div class="id-header">
+          <div>
+            <div class="id-label">STUDENT IDENTITY</div>
+            <div style="font-weight: 800; font-size: 1.18rem;">VIT-AP UNIVERSITY</div>
+          </div>
+          <div class="avatar-3d">TG</div>
+        </div>
+        <div class="id-row">
+          <div class="id-label">FULL NAME</div>
+          <div class="id-val">Thotakura Gangadhar</div>
+        </div>
+        <div class="id-row">
+          <div class="id-label">AGE &amp; ACADEMIC YEAR</div>
+          <div class="id-val">20 Years • 3rd Year (B.Tech)</div>
+        </div>
+        <div class="id-row">
+          <div class="id-label">DEPARTMENT</div>
+          <div class="id-val">School of Computer Science &amp; Engg (CSE)</div>
+        </div>
+        <div class="id-row" style="border-bottom: none; margin-bottom: 0;">
+          <div class="id-label">CAMPUS LOCATION</div>
+          <div class="id-val">Inavolu, Amaravati, Andhra Pradesh</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D VIT-AP CAMPUS SHOWCASE -->
+  <section id="vitap-3d">
+    <h2 class="sec-title">About VIT-AP University</h2>
+    <p class="sec-desc">Drag the interactive 3D campus model below to rotate Central Block, AB-1, and AB-2.</p>
+
+    <div class="campus-3d-stage">
+      <canvas id="campus-canvas" width="520" height="320"></canvas>
+      <div class="campus-info">
+        <span class="badge" style="margin-bottom: 10px;">200-ACRE HI-TECH CAMPUS</span>
+        <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Innovation in Amaravati</h3>
+        <p style="color: var(--muted); line-height: 1.6;">
+          Located beside the AP Secretariat in Amaravati, VIT-AP combines the academic legacy of VIT with a
+          <strong>Fully Flexible Credit System (FFCS)</strong>—letting students choose their own courses,
+          faculty, and timetables.
+        </p>
+        <div class="tag-cloud">
+          <span class="tag">FFCS Curriculum</span>
+          <span class="tag">Engineering Clinics</span>
+          <span class="tag">Central Block (10 Floors)</span>
+          <span class="tag">Super Dream Placements</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPUS LIFE & TABS -->
+  <section id="campus-life">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+      <div>
+        <h2 class="sec-title">Inside VIT-AP</h2>
+        <p class="sec-desc" style="margin-bottom: 0;">Key pillars of academics, technology, and student life.</p>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button id="tab-academics" class="btn btn-primary">Academics &amp; Labs</button>
+        <button id="tab-campus" class="btn btn-ghost">Campus &amp; Fests</button>
+      </div>
+    </div>
+
+    <div id="cards-container" class="grid-3"></div>
+  </section>
+
+  <!-- FULL-STACK NODE.JS & REACT STATE ARCHITECTURE -->
+  <section id="fullstack">
+    <h2 class="sec-title">Full-Stack Architecture</h2>
+    <p class="sec-desc">Built with HTML5, CSS3, JavaScript ES6+, reactive component state, 3D Canvas rendering, and a live Node.js/Express API simulator.</p>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="dots">
+          <div class="dot" style="background: #ef4444;"></div>
+          <div class="dot" style="background: #f59e0b;"></div>
+          <div class="dot" style="background: #10b981;"></div>
+        </div>
+        <span style="font-size: 0.78rem; color: #94a3b8;">node server.js — Express API Stream</span>
+        <div style="display: flex; gap: 8px;">
+          <button id="btn-get-student" style="background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.75rem;">GET /api/student</button>
+          <button id="btn-get-vitap" style="background: #1e293b; color: #a855f7; border: 1px solid #334155; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.75rem;">GET /api/vitap</button>
+        </div>
+      </div>
+      <div class="term-body" id="term-output"></div>
+    </div>
+  </section>
+
+  <footer>
+    Designed &amp; Engineered by <strong>Thotakura Gangadhar</strong> • B.Tech CSE (3rd Year) • VIT-AP University
+  </footer>
+
+  <script>
+    // =========================================================
+    // 1. SELF-CONTAINED 3D PARTICLE & WIREFRAME BACKGROUND ENGINE
+    // =========================================================
+    const bgCanvas = document.getElementById('bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let W = bgCanvas.width = window.innerWidth;
+    let H = bgCanvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      W = bgCanvas.width = window.innerWidth;
+      H = bgCanvas.height = window.innerHeight;
+    });
+
+    const particles = Array.from({ length: 110 }, () => ({
+      x: (Math.random() - 0.5) * 1400,
+      y: (Math.random() - 0.5) * 900,
+      z: Math.random() * 900 + 100,
+      color: Math.random() > 0.5 ? '#38bdf8' : '#a855f7'
+    }));
+
+    let angleBg = 0;
+    function renderBg3D() {
+      bgCtx.clearRect(0, 0, W, H);
+      angleBg += 0.004;
+
+      // Draw rotating 3D wireframe icosahedron/torus ring in top-right
+      const cx = W * 0.78;
+      const cy = H * 0.32;
+      bgCtx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+      bgCtx.lineWidth = 1.2;
+
+      for (let i = 0; i < 18; i++) {
+        const phi = (i / 18) * Math.PI * 2 + angleBg;
+        bgCtx.beginPath();
+        for (let j = 0; j <= 32; j++) {
+          const theta = (j / 32) * Math.PI * 2;
+          const R = 140;
+          const r = 45;
+          const x3 = (R + r * Math.cos(theta)) * Math.cos(phi);
+          const y3 = (R + r * Math.cos(theta)) * Math.sin(phi);
+          const z3 = r * Math.sin(theta);
+
+          const rotX = x3 * Math.cos(angleBg) - z3 * Math.sin(angleBg);
+          const rotZ = x3 * Math.sin(angleBg) + z3 * Math.cos(angleBg);
+          const scale = 380 / (380 + rotZ);
+          const px = cx + rotX * scale;
+          const py = cy + y3 * scale;
+          if (j === 0) bgCtx.moveTo(px, py);
+          else bgCtx.lineTo(px, py);
+        }
+        bgCtx.stroke();
+      }
+
+      // Draw 3D starfield
+      for (const p of particles) {
+        p.z -= 1.4;
+        if (p.z <= 10) p.z = 1000;
+        const scale = 420 / p.z;
+        const sx = W / 2 + p.x * scale;
+        const sy = H / 2 + p.y * scale;
+        const radius = Math.max(0.8, 2.4 * scale);
+
+        bgCtx.fillStyle = p.color;
+        bgCtx.globalAlpha = Math.min(0.85, scale);
+        bgCtx.beginPath();
+        bgCtx.arc(sx, sy, radius, 0, Math.PI * 2);
+        bgCtx.fill();
+      }
+      bgCtx.globalAlpha = 1;
+      requestAnimationFrame(renderBg3D);
+    }
+    renderBg3D();
+
+    // =========================================================
+    // 2. INTERACTIVE 3D VIT-AP CAMPUS MODEL (DRAG TO ROTATE)
+    // =========================================================
+    const cCanvas = document.getElementById('campus-canvas');
+    const cCtx = cCanvas.getContext('2d');
+    let rotY = 0.55;
+    let rotX = 0.28;
+    let isDragging = false;
+    let lastX = 0, lastY = 0;
+
+    cCanvas.addEventListener('mousedown', e => {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      rotY += (e.clientX - lastX) * 0.012;
+      rotX = Math.max(-0.4, Math.min(0.85, rotX + (e.clientY - lastY) * 0.008));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    function createCuboid(cx, cy, cz, w, h, d, colorTop, colorSide) {
+      const hw = w / 2, hh = h / 2, hd = d / 2;
+      const verts = [
+        [cx - hw, cy - hh, cz - hd], [cx + hw, cy - hh, cz - hd],
+        [cx + hw, cy + hh, cz - hd], [cx - hw, cy + hh, cz - hd],
+        [cx - hw, cy - hh, cz + hd], [cx + hw, cy - hh, cz + hd],
+        [cx + hw, cy + hh, cz + hd], [cx - hw, cy + hh, cz + hd]
+      ];
+      const faces = [
+        { idx: [0, 1, 2, 3], color: colorSide },
+        { idx: [4, 5, 6, 7], color: colorSide },
+        { idx: [0, 1, 5, 4], color: colorTop },
+        { idx: [2, 3, 7, 6], color: '#0f172a' },
+        { idx: [1, 2, 6, 5], color: colorSide },
+        { idx: [0, 3, 7, 4], color: colorSide }
+      ];
+      return { verts, faces };
+    }
+
+    const buildings = [
+      // Campus Ground Base
+      createCuboid(0, 62, 0, 260, 12, 190, '#1e293b', '#0f172a'),
+      // Mahatma Gandhi Central Block (Tall centerpiece)
+      createCuboid(0, -18, 0, 66, 148, 54, '#38bdf8', '#0284c7'),
+      // AB-1 (Sarvepalli Radhakrishnan Block)
+      createCuboid(-82, 10, 18, 52, 92, 46, '#c084fc', '#7e22ce'),
+      // AB-2 (APJ Abdul Kalam Block)
+      createCuboid(82, 10, -18, 52, 92, 46, '#22d3ee', '#0e7490')
+    ];
+
+    function project3D(v, cw, ch) {
+      let [x, y, z] = v;
+      // Rotate Y
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      // Rotate X
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+
+      const fov = 420;
+      const scale = fov / (fov + z2 + 240);
+      return {
+        x: cw / 2 + x1 * scale,
+        y: ch / 2 + y2 * scale,
+        z: z2
+      };
+    }
+
+    function renderCampus3D() {
+      const cw = cCanvas.width;
+      const ch = cCanvas.height;
+      cCtx.clearRect(0, 0, cw, ch);
+
+      if (!isDragging) rotY += 0.007;
+
+      const polyList = [];
+      for (const b of buildings) {
+        const proj = b.verts.map(v => project3D(v, cw, ch));
+        for (const f of b.faces) {
+          const pts = f.idx.map(i => proj[i]);
+          const avgZ = pts.reduce((acc, p) => acc + p.z, 0) / 4;
+          polyList.push({ pts, color: f.color, avgZ });
+        }
+      }
+
+      // Painter's algorithm sort
+      polyList.sort((a, b) => b.avgZ - a.avgZ);
+
+      for (const poly of polyList) {
+        cCtx.beginPath();
+        poly.pts.forEach((p, idx) => {
+          if (idx === 0) cCtx.moveTo(p.x, p.y);
+          else cCtx.lineTo(p.x, p.y);
+        });
+        cCtx.closePath();
+        cCtx.fillStyle = poly.color;
+        cCtx.fill();
+        cCtx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        cCtx.lineWidth = 1;
+        cCtx.stroke();
+      }
+
+      // HUD labels
+      cCtx.fillStyle = '#94a3b8';
+      cCtx.font = '12px monospace';
+      cCtx.fillText('3D MODEL: CENTRAL BLOCK • AB-1 • AB-2', 16, 24);
+      requestAnimationFrame(renderCampus3D);
+    }
+    renderCampus3D();
+
+    // =========================================================
+    // 3. 3D TILT INTERACTION ON STUDENT ID CARD
+    // =========================================================
+    const studentCard = document.getElementById('student-card');
+    studentCard.addEventListener('mousemove', e => {
+      const rect = studentCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      studentCard.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 22}deg)`;
+    });
+    studentCard.addEventListener('mouseleave', () => {
+      studentCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    // =========================================================
+    // 4. REACTIVE STATE & TAB SYSTEM (REACT-STYLE COMPONENT RENDER)
+    // =========================================================
+    const tabData = {
+      academics: [
+        {
+          icon: '🎓',
+          title: 'FFCS & DYOD',
+          desc: 'Design Your Own Degree with flexible credit registration, project-based Engineering Clinics from Year 1, and global semester abroad options.'
+        },
+        {
+          icon: '💻',
+          title: 'SCOPE (CSE Hub)',
+          desc: 'Specialized labs for Artificial Intelligence, Cybersecurity, Cloud Computing, Data Analytics, and IoT across AB-1 and Central Block.'
+        },
+        {
+          icon: '🚀',
+          title: 'Career & Placements',
+          desc: 'Centralized VIT group placement cell connecting students with Super Dream offers (10+ LPA), Fortune 500 recruiters, and mandatory Co-op internships.'
+        }
+      ],
+      campus: [
+        {
+          icon: '🎉',
+          title: 'VITopia Cultural Fest',
+          desc: 'VIT-AP flagship annual international cultural and sports festival featuring pro-shows, marathons, hackathons, and nationwide participation.'
+        },
+        {
+          icon: '🏛️',
+          title: 'Smart Infrastructure',
+          desc: '10-storey Mahatma Gandhi Central Block, APJ Abdul Kalam Block (AB-2), digital library, high-speed Wi-Fi, and modern residential hostels.'
+        },
+        {
+          icon: '⚡',
+          title: '70+ Clubs & Chapters',
+          desc: 'Active technical chapters (IEEE, ACM, GDSC, CSI) alongside robotics, entrepreneurship incubation, music, dance, and sports arenas.'
+        }
+      ]
+    };
+
+    const cardsContainer = document.getElementById('cards-container');
+    const btnAcademics = document.getElementById('tab-academics');
+    const btnCampus = document.getElementById('tab-campus');
+
+    function renderCards(tabKey) {
+      cardsContainer.innerHTML = '';
+      tabData[tabKey].forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'glass-card';
+        card.innerHTML = `
+          <div class="card-icon">${item.icon}</div>
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+        `;
+        cardsContainer.appendChild(card);
+        setTimeout(() => card.classList.add('visible'), 60 * index);
+      });
+    }
+
+    btnAcademics.addEventListener('click', () => {
+      btnAcademics.className = 'btn btn-primary';
+      btnCampus.className = 'btn btn-ghost';
+      renderCards('academics');
+    });
+
+    btnCampus.addEventListener('click', () => {
+      btnCampus.className = 'btn btn-primary';
+      btnAcademics.className = 'btn btn-ghost';
+      renderCards('campus');
+    });
+
+    renderCards('academics');
+
+    // =========================================================
+    // 5. SIMULATED NODE.JS / EXPRESS BACKEND API ENGINE
+    // =========================================================
+    const termOutput = document.getElementById('term-output');
+
+    const expressRoutes = {
+      '/api/student': {
+        status: 200,
+        runtime: 'Node.js v20 + Express',
+        payload: {
+          name: 'Thotakura Gangadhar',
+          age: 20,
+          year: '3rd Year (Pre-Final)',
+          program: 'B.Tech Computer Science & Engineering (CSE)',
+          university: 'VIT-AP University, Amaravati',
+          stack: ['HTML5', 'CSS3', 'JavaScript ES6+', 'React.js', 'Node.js', '3D Canvas']
+        }
+      },
+      '/api/vitap': {
+        status: 200,
+        source: 'vitap.ac.in',
+        payload: {
+          campus: '200-Acre Green Campus in Inavolu, Amaravati, AP',
+          academics: 'FFCS (Fully Flexible Credit System) & Engineering Clinics',
+          landmarks: ['Mahatma Gandhi Central Block', 'AB-1', 'AB-2'],
+          fest: 'VITopia International Cultural & Sports Fest'
+        }
+      }
+    };
+
+    function logTerminal(text, color = '#38bdf8') {
+      const div = document.createElement('div');
+      div.className = 'term-line';
+      div.style.color = color;
+      div.textContent = text;
+      termOutput.appendChild(div);
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+
+    function callMockExpress(route) {
+      const ts = new Date().toLocaleTimeString();
+      logTerminal(`[${ts}] GET ${route} -> Processing request...`, '#94a3b8');
+      setTimeout(() => {
+        const res = expressRoutes[route];
+        logTerminal(`[${ts}] 200 OK ${JSON.stringify(res.payload)}`, '#22d3ee');
+      }, 220);
+    }
+
+    logTerminal('[Node.js Server] Express listening on http://localhost:5000', '#10b981');
+    callMockExpress('/api/student');
+
+    document.getElementById('btn-get-student').addEventListener('click', () => callMockExpress('/api/student'));
+    document.getElementById('btn-get-vitap').addEventListener('click', () => callMockExpress('/api/vitap'));
+    document.getElementById('hero-ping-btn').addEventListener('click', () => {
+      document.getElementById('fullstack').scrollIntoView({ behavior: 'smooth' });
+      callMockExpress('/api/vitap');
+    });
+  </script>
+</body>
+</html>
